@@ -4,8 +4,8 @@ find the point with the largest y-coordinate within O(log(n)) runtime.
 """
 
 import unittest
-from typing import List
 from enum import Enum, auto
+
 import numpy as np
 
 
@@ -15,7 +15,8 @@ class Trend(Enum):
     UPWARD = auto()
     DOWNWARD = auto()
 
-def find_top(points: List[List[float]], low: int, high: int) -> int:
+
+def find_top(points: list[list[float]], low: int, high: int) -> int:
     if trend(points, low) == Trend.TOP:
         return low
     if trend(points, high) == Trend.TOP:
@@ -27,7 +28,8 @@ def find_top(points: List[List[float]], low: int, high: int) -> int:
         return find_top(points, p + 1, high)
     return find_top(points, low, p - 1)
 
-def trend(points: List[List[float]], i: int) -> Trend:
+
+def trend(points: list[list[float]], i: int) -> Trend:
     forward = points[(i + 1) % len(points)]
     back = points[(i - 1) % len(points)]
     if points[i][1] < back[1]:
@@ -37,6 +39,7 @@ def trend(points: List[List[float]], i: int) -> Trend:
     if points[i][1] > forward[1]:
         return Trend.TOP
     return Trend.UPWARD
+
 
 class TestFindTop(unittest.TestCase):
     def test_find_top(self):
@@ -48,5 +51,6 @@ class TestFindTop(unittest.TestCase):
         top = find_top(point_list, 0, len(point_list) - 1)
         self.assertEqual(y[top], max(y))
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     unittest.main()

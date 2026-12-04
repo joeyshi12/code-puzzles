@@ -8,8 +8,6 @@ that minimizes the objective function:
 (sum_{v∈ V} h_v*x_v) + (sum_{(u,v)∈ E} J_{u,v} * x_u * x_v)
 """
 
-from typing import List, Dict
-
 class Node:
     def __init__(self, weight, edges=None):
         self.weight = weight
@@ -20,12 +18,12 @@ class Edge:
         self.weight = weight
         self.dest = dest
 
-def assign(graph: List[Node]) -> Dict[Node, int]:
+def assign(graph: list[Node]) -> dict[Node, int]:
     # TODO: add tests + implement
     assignment = {node: -1 for node in graph}
     return assignment
 
-def obj_func(graph: List[Node], assignment: Dict[Node, int]) -> int:
+def obj_func(graph: list[Node], assignment: dict[Node, int]) -> int:
     obj_val = sum(node.weight * assignment[node] for node in graph)
     visited = set()
     for node in graph:

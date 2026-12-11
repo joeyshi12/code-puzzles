@@ -36,11 +36,72 @@ is no more than 2000.
 Part 2
 ------
 
-Given the coordinates for IDs 1, 2, 3, we want to find the coordinate of 2026.
-Let d1, d2, d3 be the distances of 1, 2, 3 from 2026.
+Via backtracking search, we can use the edges to come up with a grid.
+However, the grid may be off by a few rotations, a reflection, and a translation.
 
-|x2026 - x1| + |y2026 - y1| = d1
-|x2026 - x2| + |y2026 - y2| = d2
-|x2026 - x3| + |y2026 - y3| = d3
+For example, suppose we get a grid that was rotated 90 degrees counter-clockwise
+when trying to generate the grid:
 
-TODO
+2--5--7
+|  |  |
+9--6--8
+|  |  |
+4--1--3
+
+Sample coordinates:
+1: (11, 20)
+2: (10, 22)
+3: (12, 20)
+
+WLOG, let grid[x][y] be the node at position x, y in our transformed grid space.
+Let V be the coordinate space that the sample points belong to
+and W be the coordinate space for our transformed grid.
+
+Let T: V -> W
+T(x) = Qx + b, Q is orthogonal
+
+Let r be the point in W with our target ID.
+
+Then, we need to invert T to get r in terms of V coordinate space:
+
+answer = Q^T(r - b)
+
+
+Part 2 - Finding Q
+------------------
+
+Using the sample points, in V space, the displacements are
+
+d12 = p2 - p1 = (-1,  2)
+d13 = p3 - p1 = ( 1,  0)
+
+Based on the grid we have above, in W space, the displacements are
+
+d12' = (0, 0) - (2, 1) = (-2, -1) = Q(-1,  2)
+d13' = (2, 2) - (2, 1) = ( 0,  1) = Q( 1,  0)
+
+Q = [[a, b],
+     [c, d]]
+
+-a + 2b = -2
+ a + 0b =  0
+
+-c + 2b = -1
+ c + 0d =  1
+
+Let A = [[-1, 2]
+          [1, 0]]
+
+a, b is A^{-1}d12'
+c, d is A^{-1}d13'
+
+
+Part 2 - Wrap up
+------------------
+
+b = p1' - Q @ p1.
+
+Since Q is orthogonal, the inverse is Q^T, so
+the inverse of this affine path is T(p) = Q^T(p - b).
+
+So, plug in the target node coordinates to find the answer.
